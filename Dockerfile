@@ -2,7 +2,7 @@
 
 # Rebuild the same release with Go's fixed x509 verifier.
 # hadolint ignore=DL3029
-FROM --platform=$BUILDPLATFORM golang:1.26.11-alpine3.24 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.26.12-alpine3.25 AS builder
 SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
 ARG TARGETARCH
 ARG VERSION=2.5.2
@@ -15,11 +15,10 @@ RUN mkdir /src && tar -xzf /tmp/source.tar.gz --strip-components=1 -C /src
 WORKDIR /src
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
-    go get golang.org/x/net@v0.62.0 && go mod tidy \
-    && CGO_ENABLED=0 GOTOOLCHAIN=local GOOS=linux GOARCH=${TARGETARCH} \
+    CGO_ENABLED=0 GOTOOLCHAIN=local GOOS=linux GOARCH=${TARGETARCH} \
     go build -trimpath -ldflags="-s -w -X github.com/nezhahq/agent/pkg/monitor.Version=${VERSION} -X main.arch=${TARGETARCH}" -o /usr/bin/nezha-agent ./cmd/agent
 
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 
 ARG VERSION=2.5.2
 
