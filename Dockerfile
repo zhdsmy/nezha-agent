@@ -5,9 +5,9 @@
 FROM --platform=$BUILDPLATFORM golang:1.26.12-alpine3.25 AS builder
 SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
 ARG TARGETARCH
-ARG VERSION=2.12.2
-ARG SOURCE_REVISION=15215e4cd84942d9e80414bd30786031b8f6a1b6
-ARG SOURCE_SHA256=1841c0ea7a39fff0241d920b971454baedf43cff2fbcd4236f2b7fa582481ac8
+ARG VERSION=2.12.3
+ARG SOURCE_REVISION=4e2767b332c1b5a74df47a91c71b6238b30c2a09
+ARG SOURCE_SHA256=7764f5bc7d970583124bed88b7ba8279495fb793c1c7017e864ab308af839cc3
 RUN apk add --no-cache --upgrade ca-certificates ca-certificates-bundle
 RUN wget -q -O /tmp/source.tar.gz "https://codeload.github.com/nezhahq/agent/tar.gz/${SOURCE_REVISION}" \
     && echo "${SOURCE_SHA256}  /tmp/source.tar.gz" | sha256sum -c -
@@ -20,7 +20,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 
 FROM alpine:3.25 AS runtime
 
-ARG VERSION=2.12.2
+ARG VERSION=2.12.3
 
 LABEL org.opencontainers.image.title="nezha-agent" \
       org.opencontainers.image.description="Docker image for Nezha Agent" \
