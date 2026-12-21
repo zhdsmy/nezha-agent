@@ -15,12 +15,12 @@ RUN mkdir /src && tar -xzf /tmp/source.tar.gz --strip-components=1 -C /src
 WORKDIR /src
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
-    go get github.com/klauspost/compress@v1.20.2 golang.org/x/net@v0.62.0 google.golang.org/grpc@v1.83.2 \
+    go get github.com/klauspost/compress@v1.20.2 golang.org/x/net@v0.65.0 google.golang.org/grpc@v1.83.2 \
     && go mod tidy \
     && CGO_ENABLED=0 GOTOOLCHAIN=local GOOS=linux GOARCH=${TARGETARCH} \
     go build -trimpath -ldflags="-s -w -X github.com/nezhahq/agent/pkg/monitor.Version=${VERSION} -X main.arch=${TARGETARCH}" -o /usr/bin/nezha-agent ./cmd/agent
 
-FROM domizhang/nezha-agent@sha256:d75f81be4763fc7aa25f73b500c5c8a137708702cf826b93404f9337bc9cce65 AS runtime
+FROM domizhang/nezha-agent@sha256:229e360cd24eaabd2f665ddef71dce8b19ad26b7a293a675655a1d7feb3331a4 AS runtime
 COPY --from=builder /usr/bin/nezha-agent /usr/bin/nezha-agent
 LABEL org.opencontainers.image.version="2.3.3" \
       org.opencontainers.image.revision="fe293de791bf9062c4854d059597e414fbea8cb0"
